@@ -1,0 +1,19 @@
+def vacuum(position):
+    rooms = {"Left": "Dirty", "Right": "Dirty"}
+
+    print("Initial State:", position, rooms)
+
+    for room in ["Left", "Right"]:
+        if position != room:
+            position = room
+            print("Move to", room)
+
+        if rooms[room] == "Dirty":
+            rooms[room] = "Clean"
+            print("Clean", room)
+
+    print("Final State:", rooms)
+
+vacuum("Left")
+print()
+vacuum("Right")
