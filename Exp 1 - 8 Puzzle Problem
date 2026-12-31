@@ -1,0 +1,29 @@
+from collections import deque
+
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+q = deque([(start, [])])
+visited = set()
+
+while q:
+    state, path = q.popleft()
+
+    if state == goal:
+        for s in path + [state]:
+            print(s[:3], s[3:6], s[6:])
+        break
+
+    if state in visited:
+        continue
+
+    visited.add(state)
+    i = state.index(0)
+
+    for j in [i-3, i+3, i-1, i+1]:
+        if 0 <= j < 9 and not (i % 3 == 0 and j == i-1) and not (i % 3 == 2 and j == i+1):
+            new = list(state)
+            new[i], new[j] = new[j], new[i]
+            q.append((tuple(new), path + [state]))
+else:
+    print("No solution")
