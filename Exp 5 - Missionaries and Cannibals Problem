@@ -1,0 +1,23 @@
+def valid(m, c):
+    return 0 <= m <= 3 and 0 <= c <= 3 and (m == 0 or m >= c) and (3-m == 0 or 3-m >= 3-c)
+
+def dfs(state, visited):
+    if state == (0, 0, 0):
+        print(state)
+        return True
+
+    m, c, b = state
+
+    for x, y in [(1, 0), (2, 0), (0, 1), (0, 2), (1, 1)]:
+        nm = m - x if b else m + x
+        nc = c - y if b else c + y
+        ns = (nm, nc, 1-b)
+
+        if valid(nm, nc) and ns not in visited:
+            if dfs(ns, visited | {ns}):
+                print(state)
+                return True
+
+    return False
+
+dfs((3, 3, 1), {(3, 3, 1)})
